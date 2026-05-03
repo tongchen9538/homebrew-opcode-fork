@@ -10,14 +10,19 @@ brew install --cask tongchen9538/opcode-fork/opcode-fork
 
 ### 中国大陆用户（China mainland mirror）
 
-由于 GitHub Releases 在国内连接不稳，使用走 `gh-proxy.com` 中转的镜像版（同一个 .dmg，只是下载路径走代理）：
+由于 GitHub Releases 在国内连接不稳，提供两个国内镜像，**任选一个**：
 
 ```sh
+# 方案 1：gh-proxy.com 中转（公益代理，最快上手）
 brew install --cask tongchen9538/opcode-fork/opcode-fork-cn
+
+# 方案 2：Gitee 自有镜像（独立可控，长期最稳）
+brew install --cask tongchen9538/opcode-fork/opcode-fork-gitee
 ```
 
-> 国内用户也可以直接装上面的 `opcode-fork`，但下载 24MB 可能要等很久。`-cn` 版本通常 30 秒内装完。
-> 备用代理（如果 `gh-proxy.com` 挂了）：把命令里的 cask 改成 `opcode-fork-cn-alt`，或手动从 https://ghproxy.net/https://github.com/tongchen9538/opcode-fork/releases 下载 .dmg 拖到 Applications。
+> 三个 cask 装的是**字节相同**的 .dmg，sha256 一致校验通过。差别只是下载路径走 GitHub / gh-proxy / Gitee。
+> 国内默认推荐 `opcode-fork-gitee`，因为 Gitee 是国内备案的代码托管，下载稳定（每次约 5-15 秒装完）。
+> `opcode-fork-cn` 走的 `gh-proxy.com` 是第三方公益代理，万一未来挂了，切到 Gitee 版即可。
 
 That's it. Homebrew strips the macOS quarantine flag automatically (and the postflight hook re-strips on the .app for safety), so opcode launches on first click without the right-click → Open dance even though the app isn't signed with an Apple Developer ID.
 
